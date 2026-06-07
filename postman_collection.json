@@ -1,0 +1,138 @@
+{
+  "info": {
+    "_postman_id": "8b5d3c8c-1e24-4f27-be8e-a9bb2be1878d",
+    "name": "Student Management CRUD API",
+    "description": "Postman Collection for a college mini-project Student Management System CRUD API. Contains endpoints to Add, List, Get, Update, and Delete students.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Fetch All Students",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/students",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "students"
+          ]
+        },
+        "description": "Retrieves the complete list of registered students from MongoDB, sorted by newest registration first."
+      },
+      "response": []
+    },
+    {
+      "name": "Add New Student",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\": \"Sarah Jenkins\",\n    \"email\": \"sarah.jenkins@college.edu\",\n    \"age\": 20,\n    \"course\": \"Artificial Intelligence\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/students",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "students"
+          ]
+        },
+        "description": "Adds a new student record to the database after verifying validations (name length, email regex, age > 0)."
+      },
+      "response": []
+    },
+    {
+      "name": "Fetch Single Student by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/students/6475a89fb6a45c2cfca8b12f",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "students",
+            "6475a89fb6a45c2cfca8b12f"
+          ]
+        },
+        "description": "Fetches details of a single student by passing their unique MongoDB ObjectId. (Note: Replace the placeholder ID '6475a89fb6a45c2cfca8b12f' with a real ID from the Fetch All response)."
+      },
+      "response": []
+    },
+    {
+      "name": "Update Student Details",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\": \"Sarah J. Jenkins\",\n    \"email\": \"sarah.jenkins@college.edu\",\n    \"age\": 21,\n    \"course\": \"Machine Learning & AI\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/students/6475a89fb6a45c2cfca8b12f",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "students",
+            "6475a89fb6a45c2cfca8b12f"
+          ]
+        },
+        "description": "Updates an existing student's record using their MongoDB ObjectId. Schema validations are re-run on updates. (Note: Replace the placeholder ID with a real ID)."
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Student Record",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/students/6475a89fb6a45c2cfca8b12f",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "students",
+            "6475a89fb6a45c2cfca8b12f"
+          ]
+        },
+        "description": "Removes a student record from the database based on their MongoDB ObjectId. (Note: Replace the placeholder ID with a real ID)."
+      },
+      "response": []
+    }
+  ]
+}
